@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0a0a0a;
+  font-family:Arial;
+  color:white;
+}
+
+.box{
+  width:90%;
+  max-width:360px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid gold;
+  border-radius:20px;
+  padding:15px;
+  backdrop-filter: blur(10px);
+}
+
+h2{
+  text-align:center;
+  color:gold;
+  font-size:18px;
+}
+
+#chat{
+  height:260px;
+  overflow-y:auto;
+  font-size:14px;
+  padding:10px;
+}
+
+.msg{
+  margin:8px 0;
+  padding:8px 10px;
+  border-radius:10px;
+  max-width:85%;
+}
+
+.ai{
+  background:#222;
+}
+
+.user{
+  background:gold;
+  color:black;
+  margin-left:auto;
+}
+
+.row{
+  display:flex;
+  gap:5px;
+  margin-top:10px;
+}
+
+input{
+  width:70%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+button{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2>🎂 Birthday AI Personality</h2>
+
+  <div id="chat"></div>
+
+  <div class="row">
+    <input id="input" placeholder="Talk to AI...">
+    <button onclick="send()">Send</button>
+  </div>
+
+</div>
+
+<script>
+
+let chat = document.getElementById("chat");
+
+/* add message */
+function add(text, type){
+  let d = document.createElement("div");
+  d.className = "msg " + type;
+  d.innerHTML = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+/* Birthday AI personality logic */
+function aiReply(text){
+
+  text = text.toLowerCase();
+
+  if(text.includes("hello") || text.includes("hi")){
+    add("👋 Hello! I am Birthday AI, here only for Dhruv’s special day 🎉", "ai");
+  }
+
+  else if(text.includes("who are you")){
+    add("🤖 I am a celebration AI created to make Dhruv’s birthday special 👑", "ai");
+  }
+
+  else if(text.includes("dhruv")){
+    add("💛 Dhruv is the main character today! A truly special human ✨", "ai");
+  }
+
+  else if(text.includes("birthday")){
+    add("🎂 Birthday mode activated! Generating happiness, success & peace for Dhruv 🚀", "ai");
+  }
+
+  else if(text.includes("wish")){
+    add("🎉 Happy Birthday Dhruv 👑<br>May your life be full of happiness, success & peace 💛", "ai");
+  }
+
+  else if(text.includes("gift")){
+    add("🎁 My gift to Dhruv: unlimited smiles, success & good memories ✨", "ai");
+  }
+
+  else{
+    add("🤖 I only understand birthday emotions for Dhruv 🎂 Try saying 'birthday' or 'wish'", "ai");
+  }
+
+}
+
+/* send function */
+function send(){
+  let input = document.getElementById("input");
+  let text = input.value;
+  if(text=="") return;
+
+  add(text, "user");
+  aiReply(text);
+
+  input.value = "";
+}
+
+/* welcome */
+add("🤖 Birthday AI activated for Dhruv 🎉 Type something to begin...", "ai");
+
+</script>
+
+</body>
+</html>
